@@ -30,7 +30,7 @@ BOSSES = [
     {
         "title": "Boss xx:43",
         "hours": "all",            # change to "odd" or "even" if it's every 2h
-        "anchor_minute": 43,       # e.g. 14:43:00
+        "anchor_minute": 5,       # e.g. 14:43:00
         "remind_minutes_before": 3,
         "color": 0x9B59B6,
         "text": "Boss will spawn soon, prepare your weapons!",
