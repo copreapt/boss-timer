@@ -70,4 +70,4 @@ def romania_offset(utc_dt):
     """Romania: UTC+3 in summer (last Sun Mar 01:00 UTC -> last Sun Oct 01:00 UTC), else UTC+2."""
     y = utc_dt.year
     start = last_sunday(y, 3).replace(hour=1)
-    end = last_sunday(y,
+    end = last_sunday(y, 10).replace(hour=1)
