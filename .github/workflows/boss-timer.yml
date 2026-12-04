@@ -1,0 +1,24 @@
+name: Boss Timer
+
+on:
+  schedule:
+    - cron: "25 * * * *"   # every hour at xx:25 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+concurrency:
+  group: boss-timer
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send reminders for this hour
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python boss_timer_github.py --github
